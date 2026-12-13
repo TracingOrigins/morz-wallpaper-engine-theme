@@ -1,0 +1,248 @@
+/* Morz "Wallpaper Engine" — 壁纸引擎。
+   基于「石墨」的中性灰 + 低饱和蓝配色，改用壁纸背景 + 半透明界面层。 */
+/* @settings
+name: 壁纸引擎
+id: wallpaper-engine
+settings:
+  -
+    id: wallpaper-light
+    title: Light wallpaper
+    title.zh: 亮色壁纸
+    type: class-select
+    allowEmpty: false
+    default: wp-l-1
+    options:
+      -
+        label: 壁纸1
+        value: wp-l-1
+      -
+        label: 壁纸2
+        value: wp-l-2
+      -
+        label: 壁纸3
+        value: wp-l-3
+      -
+        label: 壁纸4
+        value: wp-l-4
+      -
+        label: 壁纸5
+        value: wp-l-5
+  -
+    id: wallpaper-dark
+    title: Dark wallpaper
+    title.zh: 暗色壁纸
+    type: class-select
+    allowEmpty: false
+    default: wp-d-1
+    options:
+      -
+        label: 壁纸1
+        value: wp-d-1
+      -
+        label: 壁纸2
+        value: wp-d-2
+      -
+        label: 壁纸3
+        value: wp-d-3
+      -
+        label: 壁纸4
+        value: wp-d-4
+      -
+        label: 壁纸5
+        value: wp-d-5
+  -
+    id: primary-color
+    title: Accent color
+    title.zh: 强调色
+    type: variable-themed-color
+    default-light: '#3f6fb5'
+    default-dark: '#7aa7f7'
+  -
+    id: wp-veil
+    type: variable-number-slider
+    title: Wallpaper veil
+    title.zh: 壁纸遮罩浓度
+    default: 35
+    min: 0
+    max: 85
+    step: 5
+    format: '%'
+  -
+    id: wp-glass-blur
+    type: variable-number-slider
+    title: Glass blur
+    title.zh: 弹出层模糊程度
+    default: 14
+    min: 0
+    max: 30
+    step: 1
+    format: px
+  -
+    id: wp-glass-opacity
+    type: variable-number-slider
+    title: Glass opacity
+    title.zh: 弹出层底色浓度
+    default: 72
+    min: 0
+    max: 100
+    step: 1
+    format: '%'
+  -
+    id: wp-backdrop-blur
+    type: variable-number-slider
+    title: Backdrop blur
+    title.zh: 遮罩层模糊程度
+    default: 10
+    min: 0
+    max: 30
+    step: 1
+    format: px
+  -
+    id: wp-blur-app
+    title: Blur app behind context menu
+    title.zh: 弹出菜单出现时模糊应用背景
+    type: class-toggle
+    default: false
+  -
+    id: morz-caret-off
+    title: Disable theme cursor
+    title.zh: 关闭主题光标美化
+    type: class-toggle
+    default: false
+*/
+
+/* 石墨 · 亮色配色 */
+:root {
+  --bg-color: #f5f6f8;
+  --text-color: #2a2d31;
+  --side-bar-bg-color: #eceef1;
+  --control-text-color: #61666d;
+  --item-hover-bg-color: rgba(20, 30, 40, 0.05);
+  --active-file-bg-color: #e3e7ec;
+  --primary-color: #3f6fb5;
+  --select-text-bg-color: #cfe0f7;
+  --window-border: 1px solid #d9dde3;
+  --caret-color: #1f2328;
+
+  --code-block-bg: #eff1f4;
+  --code-block-border: #d9dde3;
+  --inline-code-bg: #e9ecf0;
+  --blockquote-border: #c3c8cf;
+  --blockquote-color: #5e646b;
+  --hr-color: #d9dde3;
+  --table-border-color: #d9dde3;
+  --table-stripe-bg: #f0f2f5;
+  --md-char-color: #8b939c;
+  --meta-content-color: #767d85;
+  --mark-bg-color: #f3e2a0;
+  --link-color: #3f6fb5;
+  --tag-color: #3f6fb5;
+  --meta-block-bg: #eff1f4;
+  --kbd-bg: #edf0f3;
+  --kbd-border: #d4d9df;
+  --h6-color: #5e646b;
+
+  --cm-keyword: #a626a4; --cm-number: #986801; --cm-def: #4078c0; --cm-type: #c18401;
+  --cm-property: #4078c0; --cm-operator: #0184bc; --cm-comment: #a0a1a7; --cm-string: #50a14f;
+  --cm-string-2: #0184bc; --cm-meta: #986801; --cm-builtin: #4078c0; --cm-tag: #e45649;
+  --cm-attribute: #986801; --cm-header: #e45649;
+  color-scheme: light;
+}
+
+/* 壁纸背景：遮罩层垫在图片前（提升文字对比），界面层再半透明叠在其上。
+   用 --wp-image（避开旧 wallpaper-url 可能残留的内联值）；图片用压缩副本，确保能内联。
+   --wp-veil / --wp-glass-* 由 Style Settings 滑杆写到 body 内联变量。 */
+body {
+  /* 遮罩色 = 当前模式的底色，浓度由滑杆控制；亮色偏白、暗色偏深，自动适应主题。 */
+  --wp-veil-color: color-mix(in srgb, var(--bg-color, #f5f6f8) var(--wp-veil, 35%), transparent);
+  background-image:
+    linear-gradient(var(--wp-veil-color), var(--wp-veil-color)),
+    var(--wp-image, url("assets/light/1.jpg"));
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  --ui-bg: color-mix(in srgb, var(--bg-color, #f5f6f8) 30%, transparent);
+  --ui-panel: color-mix(in srgb, var(--bg-color, #f5f6f8) 30%, transparent);
+}
+
+/* 弹出层玻璃模糊：backdrop-filter 让它背后的内容（壁纸/正文）模糊。
+   每个属性写两遍：第一遍是固定兜底值，第二遍用滑杆变量覆盖；
+   若滑杆值格式异常导致第二遍无效，浏览器自动保留第一遍，模糊不会失效。 */
+.modal,
+.modal-prefs,
+.menu,
+.popup-menu,
+.popover,
+.history-popover,
+/* 兼容社区插件-墨墨（桌宠小猫） */
+.morz-pet-menu.visible,
+.palette,
+.prefs-theme-market,
+.plugin-manager {
+  /* 底色：先兜底 72%，再用滑杆浓度覆盖 */
+  background-color: color-mix(in srgb, var(--bg-color, #f5f6f8) 72%, transparent) !important;
+  background-color: color-mix(in srgb, var(--bg-color, #f5f6f8) var(--wp-glass-opacity, 72%), transparent) !important;
+  /* 模糊：先兜底 14px，再用滑杆覆盖（滑杆值自带 px，切勿 * 1px） */
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  -webkit-backdrop-filter: blur(var(--wp-glass-blur, 14px)) saturate(1.4);
+  backdrop-filter: blur(14px) saturate(1.4);
+  backdrop-filter: blur(var(--wp-glass-blur, 14px)) saturate(1.4);
+}
+
+/* 遮罩层：弹出菜单/命令面板/模态框出现时铺在应用上的那一层。
+   给它 backdrop-filter，模糊的是它背后的整个应用（壁纸/正文/侧栏）。 */
+.drop-overlay,
+.palette-backdrop,
+.modal-backdrop {
+  /* 极淡底色，避免完全遮住壁纸；浓度跟随弹出层底色滑杆但更淡 */
+  background-color: color-mix(in srgb, var(--bg-color, #f5f6f8) 18%, transparent) !important;
+  -webkit-backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(var(--wp-backdrop-blur, 10px));
+  backdrop-filter: blur(10px);
+  backdrop-filter: blur(var(--wp-backdrop-blur, 10px));
+}
+
+/* 弹出菜单出现时模糊应用主体 #app（palette / modal 不影响 #app）。
+   backdrop-filter 在遮罩层上会被 #app 的层叠上下文挡住，糊不到主体；
+   filter 作用在 #app 本身则可靠。前提是 popup-menu 是 #app 之外的 body 浮层。 */
+body.wp-blur-app:has(.popup-menu) #app,
+body.wp-blur-app:has(.history-popover) #app {
+  -webkit-filter: blur(10px);
+  -webkit-filter: blur(var(--wp-backdrop-blur, 10px));
+  filter: blur(10px);
+  filter: blur(var(--wp-backdrop-blur, 10px));
+}
+
+/* 同时在 #app 上盖一层半透明遮罩（用伪元素，不动 DOM），只在右键菜单出现时；
+   因为 #app 已有 filter 建立层叠上下文，遮罩只盖应用、盖不到右键菜单。 */
+body.wp-blur-app:has(.popup-menu) #app::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background-color: color-mix(in srgb, var(--bg-color, #f5f6f8) 22%, transparent) !important;
+}
+
+/* 亮色壁纸：非暗色即亮色（catppuccin 同款写法），由「亮色壁纸」下拉给 body 加 class。 */
+body:not(.theme-dark).wp-l-1 { --wp-image: url("assets/light/1.jpg"); }
+body:not(.theme-dark).wp-l-2 { --wp-image: url("assets/light/2.jpg"); }
+body:not(.theme-dark).wp-l-3 { --wp-image: url("assets/light/3.jpg"); }
+body:not(.theme-dark).wp-l-4 { --wp-image: url("assets/light/4.jpg"); }
+body:not(.theme-dark).wp-l-5 { --wp-image: url("assets/light/5.jpg"); }
+
+/* 石墨 · 亮色排版 */
+#write h1, #write h2, #write h3, #write h4 { color: #23262a; }
+#write h1, #write h2 { border-bottom-color: #d9dde3; }
+
+/* 编辑区不铺自己的背景图，让 body 壁纸透出来 */
+.editor-pane { background-image: none; }
+
+/* 标题栏、左侧栏、右侧栏、空白页 样式修改 */
+.titlebar,
+.sidebar,
+.right-panel.visible,
+.empty-state {
+  background: var(--ui-bg);
+}

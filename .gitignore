@@ -1,0 +1,11 @@
+# vscode
+.vscode 
+
+# envronment variables
+.env
+
+# references
+references
+
+# CodeBuddy AI tooling config (skills, memory, automations)
+.codebuddy
