@@ -26,8 +26,8 @@ Morz 编辑器的壁纸主题：全屏壁纸背景 + 半透明界面层，支持
 1. 把原图（`.jpg/.jpeg/.png/.webp`）放进 `assets/light` 或 `assets/dark`。
 2. 在项目目录运行压缩脚本（需先安装 `ffmpeg`）：
 
-   ```powershell
-   .\scripts\resize-wallpapers.ps1
+   ```bash
+   python scripts/resize-wallpapers.py
    ```
 
 3. 在对应 CSS 里按现有格式加一条 `body.<class> { --wp-image: url("..._s.jpg"); }`，并在 `@settings` 的壁纸下拉里补上 `value`。
