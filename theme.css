@@ -246,3 +246,39 @@ body:not(.theme-dark).wp-l-5 { --wp-image: url("assets/light/5.jpg"); }
 .empty-state {
   background: var(--ui-bg);
 }
+
+/* 标签页 */
+.tab.active {
+  background: color-mix(in srgb, var(--ui-active) 50%, transparent);
+}
+
+/* 表格斑马纹 */
+.md-table th,
+.morz-dataview th {
+    background: color-mix(in srgb, currentColor 7%, transparent) !important;
+}
+
+.md-table tr:nth-child(2n),
+.morz-dataview tr:nth-child(2n) { 
+  background: color-mix(in srgb, var(--table-stripe-bg, #f8f8f8) 50%, transparent) !important;
+}
+
+.md-table tr:nth-child(even) td,
+.morz-dataview tr:nth-child(even) td {
+  background: transparent !important;
+}
+
+/* 代码块样式 */
+.md-live #write .cm-line.md-fences.md-code-line {
+  background: color-mix(in srgb, var(--code-block-bg, #f8f8f8) 50%, transparent);
+}
+
+/* 图片样式 */
+img {
+    opacity: 0.8;
+}
+
+/* 图表样式 */
+.md-diagram {
+    opacity: 0.8;
+}
