@@ -1,8 +1,12 @@
 #!/usr/bin/env python3
-"""将壁纸源图缩放为 `*_s.jpg` 副本，供 CSS 引用。
+"""将壁纸源图缩放为 `*_s.jpg` 副本，供 CSS 引用；原图保持不变。
 
-Morz 会把相对 `url(...)` 内联为带大小上限的 data URL，
-图片过大会导致整条 CSS 规则被丢弃。原图保持不变。
+Morz 会把主题 CSS 中相对 `url(...)` 的本地资源内联为 data URL，
+单资源上限 12 MB（`themeFolderScan.ts` 的 `MAX_ASSET_BYTES`）。
+超过上限的图片不会被内联，仍保留相对地址；应用层按 `tauri://localhost/`
+解析时会加载失败，看起来像壁纸没生效。因此先把图片压到上限内再引用。
+
+注：主题市场的 `.theme.css` 另有 4 MB 上限，内联后 CSS 超限会导致安装失败。
 
 依赖：ffmpeg（需加入 PATH，或位于 %LOCALAPPDATA%/Microsoft/WinGet/Links/ffmpeg.exe）。
 
