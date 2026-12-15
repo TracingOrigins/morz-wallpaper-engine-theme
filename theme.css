@@ -175,11 +175,14 @@ body {
 .popup-menu,
 .popover,
 .history-popover,
-/* 兼容社区插件-墨墨（桌宠小猫） */
-.morz-pet-menu.visible,
 .palette,
 .prefs-theme-market,
-.plugin-manager {
+.plugin-manager,
+.outline-rail,
+/* 兼容社区插件-墨墨（桌宠小猫） */
+.morz-pet-menu.visible,
+/* 兼容社区插件-墨译 */
+.mzt-popup {
   /* 底色：先兜底 72%，再用滑杆浓度覆盖 */
   background-color: color-mix(in srgb, var(--bg-color, #f5f6f8) 72%, transparent) !important;
   background-color: color-mix(in srgb, var(--bg-color, #f5f6f8) var(--wp-glass-opacity, 72%), transparent) !important;
