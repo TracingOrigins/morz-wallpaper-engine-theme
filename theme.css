@@ -4,6 +4,7 @@
 name: 壁纸引擎
 id: wallpaper-engine
 settings:
+  # BEGIN GENERATED WALLPAPER SETTINGS
   -
     id: wallpaper-light
     title: Light wallpaper
@@ -13,19 +14,19 @@ settings:
     default: wp-l-1
     options:
       -
-        label: 壁纸1
+        label: "1"
         value: wp-l-1
       -
-        label: 壁纸2
+        label: "2"
         value: wp-l-2
       -
-        label: 壁纸3
+        label: "3"
         value: wp-l-3
       -
-        label: 壁纸4
+        label: "4"
         value: wp-l-4
       -
-        label: 壁纸5
+        label: "5"
         value: wp-l-5
   -
     id: wallpaper-dark
@@ -36,20 +37,21 @@ settings:
     default: wp-d-1
     options:
       -
-        label: 壁纸1
+        label: "1"
         value: wp-d-1
       -
-        label: 壁纸2
+        label: "2"
         value: wp-d-2
       -
-        label: 壁纸3
+        label: "3"
         value: wp-d-3
       -
-        label: 壁纸4
+        label: "4"
         value: wp-d-4
       -
-        label: 壁纸5
+        label: "5"
         value: wp-d-5
+  # END GENERATED WALLPAPER SETTINGS
   -
     id: primary-color
     title: Accent color
@@ -163,7 +165,7 @@ body {
   --wp-veil-color: color-mix(in srgb, var(--bg-color, #f5f6f8) var(--wp-veil, 35%), transparent);
   background-image:
     linear-gradient(var(--wp-veil-color), var(--wp-veil-color)),
-    var(--wp-image, url("assets/light/1.jpg"));
+    var(--wp-image, var(--wp-default-image));
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -241,11 +243,14 @@ body.wp-blur-app:has(.popup-menu) #app::after {
 }
 
 /* 亮色壁纸：非暗色即亮色（catppuccin 同款写法），由「亮色壁纸」下拉给 body 加 class。 */
+/* BEGIN GENERATED WALLPAPERS */
+body { --wp-default-image: url("assets/light/1.jpg"); }
 body:not(.theme-dark).wp-l-1 { --wp-image: url("assets/light/1.jpg"); }
 body:not(.theme-dark).wp-l-2 { --wp-image: url("assets/light/2.jpg"); }
 body:not(.theme-dark).wp-l-3 { --wp-image: url("assets/light/3.jpg"); }
 body:not(.theme-dark).wp-l-4 { --wp-image: url("assets/light/4.jpg"); }
 body:not(.theme-dark).wp-l-5 { --wp-image: url("assets/light/5.jpg"); }
+/* END GENERATED WALLPAPERS */
 
 /* 石墨 · 亮色排版 */
 #write h1, #write h2, #write h3, #write h4 { color: #23262a; }

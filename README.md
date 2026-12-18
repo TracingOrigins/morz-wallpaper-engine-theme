@@ -23,11 +23,17 @@ Morz 编辑器的壁纸主题：全屏壁纸背景 + 半透明界面层，支持
 
 ## 更换壁纸
 
-1. 把原图（`.jpg/.jpeg/.png/.webp`）放进 `assets/light` 或 `assets/dark`。
-2. 在项目目录运行压缩脚本（需先安装 `ffmpeg`）：
+1. 把原图（`.jpg/.jpeg/.png/.webp`）放进 `wallpapers/light` 或 `wallpapers/dark`，数量和文件名都不限。`wallpapers/` 是本地原图目录，已加入 `.gitignore`。
+2. 首次使用先执行 `npm install`；之后在项目目录运行（需 Node.js）：
 
    ```bash
-   python scripts/resize-wallpapers.py
+   npm run build
    ```
 
-3. 在对应 CSS 里按现有格式加一条 `body.<class> { --wp-image: url("..._s.jpg"); }`，并在 `@settings` 的壁纸下拉里补上 `value`。
+   它等价于：
+
+   - `npm run version`：把 `manifest.json` 的 `version` 同步到 `package.json` / `package-lock.json`，不会自动升版本
+   - `node scripts/build.js`：若 `wallpapers/light` 和 `wallpapers/dark` 都有图片，则清空并重新生成 `assets/`、按实际图片自动生成 CSS 引用和下拉选项；否则保留仓库中的 `assets/` 和现有 CSS。最后组装 `dist/`
+   - `node scripts/deploy.js`：若 `.env` 存在，把 `dist/` 同步到 `MORZ_THEMES_PATH` 指定的主题目录；否则静默跳过，便于 CI/CD
+
+   也可以单独运行 `npm run compress` 只压缩图片。`assets/` 需要提交，因为 Morz 会读取仓库根目录的 `assets/`。

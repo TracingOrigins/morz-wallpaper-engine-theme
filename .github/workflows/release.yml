@@ -1,0 +1,37 @@
+# 在发布 GitHub Release 时，从对应 tag 构建主题，并把 dist/ 打包上传到 Release。
+name: Release theme package
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  release-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout release tag
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.release.tag_name }}
+
+      - name: Use Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22.x"
+          cache: npm
+
+      - run: npm ci
+      - run: npm run build
+
+      - name: Package dist
+        run: |
+          cd dist
+          zip -r ../wallpaper-engine.zip .
+
+      - name: Upload theme package to Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: wallpaper-engine.zip

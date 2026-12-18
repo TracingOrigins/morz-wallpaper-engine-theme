@@ -24,17 +24,20 @@ body {
   --wp-veil-color: color-mix(in srgb, var(--bg-color, #1e1f22) var(--wp-veil, 35%), transparent);
   background-image:
     linear-gradient(var(--wp-veil-color), var(--wp-veil-color)),
-    var(--wp-image, url("assets/dark/1.jpg"));
+    var(--wp-image, var(--wp-default-image));
   --ui-bg: color-mix(in srgb, var(--bg-color, #1e1f22) 30%, transparent);
   --ui-panel: color-mix(in srgb, var(--bg-color, #1e1f22) 30%, transparent);
 }
 
 /* 暗色壁纸：theme-dark 加在 body 上（catppuccin 同款写法），由「暗色壁纸」下拉给 body 加 class。 */
+/* BEGIN GENERATED WALLPAPERS */
+body.theme-dark { --wp-default-image: url("assets/dark/1.jpg"); }
 body.theme-dark.wp-d-1 { --wp-image: url("assets/dark/1.jpg"); }
 body.theme-dark.wp-d-2 { --wp-image: url("assets/dark/2.jpg"); }
 body.theme-dark.wp-d-3 { --wp-image: url("assets/dark/3.jpg"); }
 body.theme-dark.wp-d-4 { --wp-image: url("assets/dark/4.jpg"); }
 body.theme-dark.wp-d-5 { --wp-image: url("assets/dark/5.jpg"); }
+/* END GENERATED WALLPAPERS */
 
 /* 石墨 · 暗色排版 */
 #write h1, #write h2 { border-bottom: 1px solid #2c2e33; padding-bottom: 0.3em; }
