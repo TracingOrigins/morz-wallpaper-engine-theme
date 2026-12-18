@@ -330,8 +330,11 @@ img {
 }
 
 /* 工具提示 */
-.pref-tooltip {
+.pref-tooltip,
+/* 编辑区中的搜索面板 */
+.morz-search-panel.cm-panel {
   background-color: color-mix(in srgb, var(--bg-color, #f5f6f8) 18%, transparent) !important;
+  background-color: color-mix(in srgb, var(--bg-color, #f5f6f8) var(--wp-glass-opacity, 72%), transparent) !important;
   -webkit-backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(var(--wp-backdrop-blur, 10px));
   backdrop-filter: blur(10px);
