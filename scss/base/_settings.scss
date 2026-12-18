@@ -1,0 +1,118 @@
+/* @settings
+name: 壁纸引擎
+id: wallpaper-engine
+settings:
+  # BEGIN GENERATED WALLPAPER SETTINGS
+  -
+    id: wallpaper-light
+    title: Light wallpaper
+    title.zh: 亮色壁纸
+    type: class-select
+    allowEmpty: false
+    default: wp-l-1
+    options:
+      -
+        label: "1"
+        value: wp-l-1
+      -
+        label: "2"
+        value: wp-l-2
+      -
+        label: "3"
+        value: wp-l-3
+      -
+        label: "4"
+        value: wp-l-4
+      -
+        label: "5"
+        value: wp-l-5
+  -
+    id: wallpaper-dark
+    title: Dark wallpaper
+    title.zh: 暗色壁纸
+    type: class-select
+    allowEmpty: false
+    default: wp-d-1
+    options:
+      -
+        label: "1"
+        value: wp-d-1
+      -
+        label: "2"
+        value: wp-d-2
+      -
+        label: "3"
+        value: wp-d-3
+      -
+        label: "4"
+        value: wp-d-4
+      -
+        label: "5"
+        value: wp-d-5
+  # END GENERATED WALLPAPER SETTINGS
+  -
+    id: primary-color
+    title: Accent color
+    title.zh: 强调色
+    type: variable-themed-color
+    default-light: '#3f6fb5'
+    default-dark: '#7aa7f7'
+  -
+    id: wp-veil
+    type: variable-number-slider
+    title: Wallpaper veil
+    title.zh: 壁纸遮罩浓度
+    default: 35
+    min: 0
+    max: 85
+    step: 5
+    format: '%'
+  -
+    id: wp-glass-blur
+    type: variable-number-slider
+    title: Glass blur
+    title.zh: 弹出层模糊程度
+    default: 14
+    min: 0
+    max: 30
+    step: 1
+    format: px
+  -
+    id: wp-glass-opacity
+    type: variable-number-slider
+    title: Glass opacity
+    title.zh: 弹出层底色浓度
+    default: 72
+    min: 0
+    max: 100
+    step: 1
+    format: '%'
+  -
+    id: wp-backdrop-blur
+    type: variable-number-slider
+    title: Backdrop blur
+    title.zh: 遮罩层模糊程度
+    default: 10
+    min: 0
+    max: 30
+    step: 1
+    format: px
+  -
+    id: wp-blur-backdrop
+    title: Blur dialog backdrops
+    title.zh: 弹框背景模糊（遮罩层毛玻璃）
+    type: class-toggle
+    default: false
+  -
+    id: wp-blur-app
+    title: Blur app behind context menu
+    title.zh: 弹出菜单出现时模糊应用背景
+    type: class-toggle
+    default: false
+  -
+    id: morz-caret-off
+    title: Disable theme cursor
+    title.zh: 关闭主题光标美化
+    type: class-toggle
+    default: false
+*/

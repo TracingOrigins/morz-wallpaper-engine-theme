@@ -1,0 +1,17 @@
+{
+  "name": "wallpaper-engine",
+  "version": "1.0.5",
+  "private": true,
+  "description": "Wallpaper Engine theme for Morz editor",
+  "scripts": {
+    "version": "node scripts/version.mjs",
+    "bundle": "node scripts/bundle.mjs",
+    "check": "node scripts/audit.mjs",
+    "sync": "node scripts/sync.mjs",
+    "build": "node scripts/build.mjs"
+  },
+  "devDependencies": {
+    "sass": "^2.2.0",
+    "sharp": "^0.35.6"
+  }
+}

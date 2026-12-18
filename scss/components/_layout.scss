@@ -1,0 +1,15 @@
+/* 编辑区不铺自己的背景图，让 body 壁纸透出来 */
+.editor-pane { background-image: none; }
+
+/* 标题栏、左侧栏、右侧栏、空白页 样式修改 */
+.titlebar,
+.sidebar,
+.right-panel.visible,
+.empty-state {
+  background: var(--ui-bg);
+}
+
+/* 标签页 */
+.tab.active {
+  background: color-mix(in srgb, var(--ui-active) 50%, transparent);
+}

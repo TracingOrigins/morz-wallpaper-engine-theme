@@ -1,0 +1,21 @@
+/* ------------------------移动端------------------------ */
+
+/* 左侧边栏 */
+.is-mobile .sidebar,
+/* 右侧面板 */
+.is-mobile .right-panel,
+/* 移动端工具栏 */
+.is-mobile .mobile-toolbar,
+.is-mobile .mobile-toolbar-panel,
+/* 移动端格式栏 */
+.is-mobile .formatbar {
+  background-color: color-mix(in srgb, var(--bg-color, #f5f6f8) 18%, transparent) !important;
+  -webkit-backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(var(--wp-backdrop-blur, 10px));
+  backdrop-filter: blur(10px);
+  backdrop-filter: blur(var(--wp-backdrop-blur, 10px));
+}
+/* 移动端格式栏：更多按钮 */
+.is-mobile .formatbar-button.fb-more {
+  background: color-mix(in srgb, var(--bg-color, #f5f6f8) 72%, transparent) !important;
+}

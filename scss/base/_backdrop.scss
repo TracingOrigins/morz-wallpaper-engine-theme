@@ -1,0 +1,29 @@
+/* 遮罩层：弹出菜单/命令面板/模态框出现时铺在应用上的那一层。
+   给它 backdrop-filter，模糊的是它背后的整个应用（壁纸/正文/侧栏）。 */
+body.wp-blur-backdrop .drop-overlay,
+body.wp-blur-backdrop .palette-backdrop,
+body.wp-blur-backdrop .modal-backdrop {
+  -webkit-backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(var(--wp-backdrop-blur, 10px));
+  backdrop-filter: blur(10px);
+  backdrop-filter: blur(var(--wp-backdrop-blur, 10px));
+}
+
+/* 弹出菜单出现时模糊应用主体 #app（palette / modal 不影响 #app）。 */
+body.wp-blur-app:has(.popup-menu) #app,
+body.wp-blur-app:has(.history-popover) #app {
+  -webkit-filter: blur(10px);
+  -webkit-filter: blur(var(--wp-backdrop-blur, 10px));
+  filter: blur(10px);
+  filter: blur(var(--wp-backdrop-blur, 10px));
+}
+
+/* 同时在 #app 上盖一层半透明遮罩（用伪元素，不动 DOM），只在右键菜单出现时。 */
+body.wp-blur-app:has(.popup-menu) #app::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background-color: color-mix(in srgb, var(--bg-color, #f5f6f8) 22%, transparent) !important;
+}

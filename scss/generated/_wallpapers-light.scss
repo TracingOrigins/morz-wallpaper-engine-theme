@@ -1,0 +1,9 @@
+/* 亮色壁纸：非暗色即亮色，由「亮色壁纸」下拉给 body 加 class。 */
+/* BEGIN GENERATED WALLPAPERS */
+body { --wp-default-image: url("assets/light/1.jpg"); }
+body:not(.theme-dark).wp-l-1 { --wp-image: url("assets/light/1.jpg"); }
+body:not(.theme-dark).wp-l-2 { --wp-image: url("assets/light/2.jpg"); }
+body:not(.theme-dark).wp-l-3 { --wp-image: url("assets/light/3.jpg"); }
+body:not(.theme-dark).wp-l-4 { --wp-image: url("assets/light/4.jpg"); }
+body:not(.theme-dark).wp-l-5 { --wp-image: url("assets/light/5.jpg"); }
+/* END GENERATED WALLPAPERS */

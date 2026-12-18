@@ -4,8 +4,17 @@
 # envronment variables
 .env
 
+# node
+node_modules/
+
+# build output
+dist/
+
 # references
 references
 
 # CodeBuddy AI tooling config (skills, memory, automations)
 .codebuddy
+
+# local wallpaper sources
+wallpapers/

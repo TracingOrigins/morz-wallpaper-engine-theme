@@ -1,0 +1,4 @@
+/* 代码块样式 */
+.md-live #write .cm-line.md-fences.md-code-line {
+  background: color-mix(in srgb, var(--code-block-bg, #f8f8f8) 50%, transparent);
+}

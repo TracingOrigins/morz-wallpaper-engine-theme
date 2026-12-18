@@ -1,0 +1,41 @@
+/* 表格斑马纹 */
+.md-table th,
+.morz-dataview th {
+    background: color-mix(in srgb, currentColor 7%, transparent) !important;
+}
+
+.md-table tr:nth-child(2n),
+.morz-dataview tr:nth-child(2n) { 
+  background: color-mix(in srgb, var(--table-stripe-bg, #f8f8f8) 50%, transparent) !important;
+}
+
+.md-table tr:nth-child(even) td,
+.morz-dataview tr:nth-child(even) td {
+  background: transparent !important;
+}
+
+/* 固定表头/固定左列：用背景模糊隐藏滚到下面的内容，而不是铺实底。
+   dv-scroll 是数据库视图的滚动容器，前两列（选择框 + 文件名）被固定。 */
+.dv-scroll thead th,
+.dv-scroll tbody td.dv-select-cell,
+.dv-scroll tbody td.dv-name-cell {
+  background-color: var(--ui-bg) !important;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+/* 不支持 backdrop-filter 时退回实底，避免内容透出。 */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .dv-scroll thead th,
+  .dv-scroll tbody td.dv-select-cell,
+  .dv-scroll tbody td.dv-name-cell {
+    background-color: var(--bg-color) !important;
+  }
+}
+
+/* 数据列内容过长时省略，避免溢到右侧相邻列。 */
+.dv-scroll td[data-field] {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

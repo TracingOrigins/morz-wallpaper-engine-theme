@@ -1,0 +1,21 @@
+@use "mixins" as m;
+
+/* 弹出层玻璃模糊：backdrop-filter 让它背后的内容（壁纸/正文）模糊。 */
+.modal,
+.modal-prefs,
+.menu,
+.popup-menu,
+.popover,
+.history-popover,
+.palette,
+.prefs-theme-market,
+.plugin-manager,
+.outline-rail {
+  @include m.glass-effect;
+}
+
+.drop-overlay,
+.palette-backdrop,
+.modal-backdrop {
+  background-color: color-mix(in srgb, var(--bg-color) 18%, transparent) !important;
+}

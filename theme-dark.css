@@ -1,20 +1,55 @@
+@charset "UTF-8";
 /* Wallpaper — dark variant. 基于「石墨」暗色配色 + 壁纸背景 + 半透明界面层。 */
+/* 石墨 · 暗色配色 */
 :root {
-  --bg-color: #1e1f22; --text-color: #d7d9dd; --side-bar-bg-color: #18191b; --control-text-color: #a4a8ae;
-  --item-hover-bg-color: rgba(255, 255, 255, 0.06); --active-file-bg-color: #2c3038; --primary-color: #7aa7f7;
+  --bg-color: #1e1f22;
+  --text-color: #d7d9dd;
+  --side-bar-bg-color: #18191b;
+  --control-text-color: #a4a8ae;
+  --item-hover-bg-color: rgba(255, 255, 255, 0.06);
+  --active-file-bg-color: #2c3038;
+  --primary-color: #7aa7f7;
   /* 文件树层级线：铅笔画的细线，低对比、不抢正文。 */
   --tree-guide-color: color-mix(in srgb, var(--text-color) 20%, transparent);
-  --select-text-bg-color: #33496e; --window-border: 1px solid #2c2e33; --caret-color: #ffffff;
+  --select-text-bg-color: #33496e;
+  --window-border: 1px solid #2c2e33;
+  --caret-color: #ffffff;
   /* 石墨光标：细白的铅笔尖，节奏稳定；不加光晕。 */
   --caret-width: 2px;
   --caret-blink: 1.15s;
   --text-font: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, "PingFang SC", "Hiragino Sans GB", system-ui, sans-serif;
   --monospace: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  --code-block-bg: #26282c; --code-block-border: #33363c; --inline-code-bg: #2b2e33; --blockquote-border: #3a3d44; --blockquote-color: #a4a8ae;
-  --hr-color: #33363c; --table-border-color: #3a3d44; --table-stripe-bg: #232528; --md-char-color: #5b6069; --meta-content-color: #8d929a;
-  --mark-bg-color: #5b4f1f; --link-color: #7aa7f7; --tag-color: #7aa7f7; --meta-block-bg: #232528; --kbd-bg: #2b2e33; --kbd-border: #44474e; --h6-color: #a4a8ae;
-  --cm-keyword: #c792ea; --cm-number: #f78c6c; --cm-def: #82aaff; --cm-type: #ffcb6b; --cm-property: #82aaff; --cm-operator: #89ddff;
-  --cm-comment: #6b7280; --cm-string: #c3e88d; --cm-string-2: #89ddff; --cm-meta: #986801; --cm-builtin: #82aaff; --cm-tag: #f07178; --cm-attribute: #986801; --cm-header: #f07178;
+  --code-block-bg: #26282c;
+  --code-block-border: #33363c;
+  --inline-code-bg: #2b2e33;
+  --blockquote-border: #3a3d44;
+  --blockquote-color: #a4a8ae;
+  --hr-color: #33363c;
+  --table-border-color: #3a3d44;
+  --table-stripe-bg: #232528;
+  --md-char-color: #5b6069;
+  --meta-content-color: #8d929a;
+  --mark-bg-color: #5b4f1f;
+  --link-color: #7aa7f7;
+  --tag-color: #7aa7f7;
+  --meta-block-bg: #232528;
+  --kbd-bg: #2b2e33;
+  --kbd-border: #44474e;
+  --h6-color: #a4a8ae;
+  --cm-keyword: #c792ea;
+  --cm-number: #f78c6c;
+  --cm-def: #82aaff;
+  --cm-type: #ffcb6b;
+  --cm-property: #82aaff;
+  --cm-operator: #89ddff;
+  --cm-comment: #6b7280;
+  --cm-string: #c3e88d;
+  --cm-string-2: #89ddff;
+  --cm-meta: #986801;
+  --cm-builtin: #82aaff;
+  --cm-tag: #f07178;
+  --cm-attribute: #986801;
+  --cm-header: #f07178;
   color-scheme: dark;
 }
 
@@ -22,23 +57,49 @@
    滑杆变量 --wp-veil / --wp-glass-* 由 body 内联提供，这里给暗色兜底值。 */
 body {
   --wp-veil-color: color-mix(in srgb, var(--bg-color, #1e1f22) var(--wp-veil, 35%), transparent);
-  background-image:
-    linear-gradient(var(--wp-veil-color), var(--wp-veil-color)),
-    var(--wp-image, url("assets/dark/1.jpg"));
+  background-image: linear-gradient(var(--wp-veil-color), var(--wp-veil-color)), var(--wp-image, var(--wp-default-image));
   --ui-bg: color-mix(in srgb, var(--bg-color, #1e1f22) 30%, transparent);
   --ui-panel: color-mix(in srgb, var(--bg-color, #1e1f22) 30%, transparent);
 }
 
-/* 暗色壁纸：theme-dark 加在 body 上（catppuccin 同款写法），由「暗色壁纸」下拉给 body 加 class。 */
-body.theme-dark.wp-d-1 { --wp-image: url("assets/dark/1.jpg"); }
-body.theme-dark.wp-d-2 { --wp-image: url("assets/dark/2.jpg"); }
-body.theme-dark.wp-d-3 { --wp-image: url("assets/dark/3.jpg"); }
-body.theme-dark.wp-d-4 { --wp-image: url("assets/dark/4.jpg"); }
-body.theme-dark.wp-d-5 { --wp-image: url("assets/dark/5.jpg"); }
+/* 暗色壁纸：theme-dark 加在 body 上，由「暗色壁纸」下拉给 body 加 class。 */
+/* BEGIN GENERATED WALLPAPERS */
+body.theme-dark {
+  --wp-default-image: url("assets/dark/1.jpg");
+}
 
+body.theme-dark.wp-d-1 {
+  --wp-image: url("assets/dark/1.jpg");
+}
+
+body.theme-dark.wp-d-2 {
+  --wp-image: url("assets/dark/2.jpg");
+}
+
+body.theme-dark.wp-d-3 {
+  --wp-image: url("assets/dark/3.jpg");
+}
+
+body.theme-dark.wp-d-4 {
+  --wp-image: url("assets/dark/4.jpg");
+}
+
+body.theme-dark.wp-d-5 {
+  --wp-image: url("assets/dark/5.jpg");
+}
+
+/* END GENERATED WALLPAPERS */
 /* 石墨 · 暗色排版 */
-#write h1, #write h2 { border-bottom: 1px solid #2c2e33; padding-bottom: 0.3em; }
-#write h1, #write h2, #write h3, #write h4 { color: #eceef1; }
+#write h1, #write h2 {
+  border-bottom: 1px solid #2c2e33;
+  padding-bottom: 0.3em;
+}
+
+#write h1, #write h2, #write h3, #write h4 {
+  color: #eceef1;
+}
 
 /* 同亮色：编辑区不铺背景图，让 body 壁纸透出来 */
-.editor-pane { background-image: none; }
+.editor-pane {
+  background-image: none;
+}

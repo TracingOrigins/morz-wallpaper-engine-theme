@@ -1,0 +1,6 @@
+/* 石墨 · 暗色排版 */
+#write h1, #write h2 { border-bottom: 1px solid #2c2e33; padding-bottom: 0.3em; }
+#write h1, #write h2, #write h3, #write h4 { color: #eceef1; }
+
+/* 同亮色：编辑区不铺背景图，让 body 壁纸透出来 */
+.editor-pane { background-image: none; }

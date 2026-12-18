@@ -1,0 +1,9 @@
+@use "../base/mixins" as m;
+
+/* 兼容社区插件 */
+.morz-pet-menu.visible,
+.mzt-popup,
+[class$="-pop"],
+[class*="-pop "] {
+  @include m.glass-effect;
+}

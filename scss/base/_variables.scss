@@ -1,0 +1,37 @@
+/* 石墨 · 亮色配色 */
+:root {
+  --bg-color: #f5f6f8;
+  --text-color: #2a2d31;
+  --side-bar-bg-color: #eceef1;
+  --control-text-color: #61666d;
+  --item-hover-bg-color: rgba(20, 30, 40, 0.05);
+  --active-file-bg-color: #e3e7ec;
+  --primary-color: #3f6fb5;
+  --select-text-bg-color: #cfe0f7;
+  --window-border: 1px solid #d9dde3;
+  --caret-color: #1f2328;
+
+  --code-block-bg: #eff1f4;
+  --code-block-border: #d9dde3;
+  --inline-code-bg: #e9ecf0;
+  --blockquote-border: #c3c8cf;
+  --blockquote-color: #5e646b;
+  --hr-color: #d9dde3;
+  --table-border-color: #d9dde3;
+  --table-stripe-bg: #f0f2f5;
+  --md-char-color: #8b939c;
+  --meta-content-color: #767d85;
+  --mark-bg-color: #f3e2a0;
+  --link-color: #3f6fb5;
+  --tag-color: #3f6fb5;
+  --meta-block-bg: #eff1f4;
+  --kbd-bg: #edf0f3;
+  --kbd-border: #d4d9df;
+  --h6-color: #5e646b;
+
+  --cm-keyword: #a626a4; --cm-number: #986801; --cm-def: #4078c0; --cm-type: #c18401;
+  --cm-property: #4078c0; --cm-operator: #0184bc; --cm-comment: #a0a1a7; --cm-string: #50a14f;
+  --cm-string-2: #0184bc; --cm-meta: #986801; --cm-builtin: #4078c0; --cm-tag: #e45649;
+  --cm-attribute: #986801; --cm-header: #e45649;
+  color-scheme: light;
+}

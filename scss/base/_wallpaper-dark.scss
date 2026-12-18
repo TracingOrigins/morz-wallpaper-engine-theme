@@ -1,0 +1,10 @@
+/* 暗色模式壁纸：遮罩层用暗底色垫在图片前，界面层按暗色底半透明。
+   滑杆变量 --wp-veil / --wp-glass-* 由 body 内联提供，这里给暗色兜底值。 */
+body {
+  --wp-veil-color: color-mix(in srgb, var(--bg-color, #1e1f22) var(--wp-veil, 35%), transparent);
+  background-image:
+    linear-gradient(var(--wp-veil-color), var(--wp-veil-color)),
+    var(--wp-image, var(--wp-default-image));
+  --ui-bg: color-mix(in srgb, var(--bg-color, #1e1f22) 30%, transparent);
+  --ui-panel: color-mix(in srgb, var(--bg-color, #1e1f22) 30%, transparent);
+}
