@@ -98,6 +98,12 @@ settings:
     step: 1
     format: px
   -
+    id: wp-blur-backdrop
+    title: Blur dialog backdrops
+    title.zh: 弹框背景模糊（遮罩层毛玻璃）
+    type: class-toggle
+    default: false
+  -
     id: wp-blur-app
     title: Blur app behind context menu
     title.zh: 弹出菜单出现时模糊应用背景
@@ -195,13 +201,17 @@ body {
   backdrop-filter: blur(var(--wp-glass-blur, 14px)) saturate(1.4);
 }
 
-/* 遮罩层：弹出菜单/命令面板/模态框出现时铺在应用上的那一层。
-   给它 backdrop-filter，模糊的是它背后的整个应用（壁纸/正文/侧栏）。 */
 .drop-overlay,
 .palette-backdrop,
 .modal-backdrop {
-  /* 极淡底色，避免完全遮住壁纸；浓度跟随弹出层底色滑杆但更淡 */
-  background-color: color-mix(in srgb, var(--bg-color, #f5f6f8) 18%, transparent) !important;
+  background-color: color-mix(in srgb, var(--bg-color) 18%, transparent) !important;
+}
+
+/* 遮罩层：弹出菜单/命令面板/模态框出现时铺在应用上的那一层。
+   给它 backdrop-filter，模糊的是它背后的整个应用（壁纸/正文/侧栏）。 */
+body.wp-blur-backdrop .drop-overlay,
+body.wp-blur-backdrop .palette-backdrop,
+body.wp-blur-backdrop .modal-backdrop {
   -webkit-backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(var(--wp-backdrop-blur, 10px));
   backdrop-filter: blur(10px);
