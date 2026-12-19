@@ -10,7 +10,11 @@
 .palette,
 .prefs-theme-market,
 .plugin-manager,
-.outline-rail {
+.outline-rail,
+/* 工具提示 */
+.pref-tooltip,
+/* 编辑区中的搜索面板 */
+.morz-search-panel.cm-panel {
   @include m.glass-effect;
 }
 

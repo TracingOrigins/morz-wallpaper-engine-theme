@@ -190,7 +190,9 @@ body {
 .palette,
 .prefs-theme-market,
 .plugin-manager,
-.outline-rail {
+.outline-rail,
+.pref-tooltip,
+.morz-search-panel.cm-panel {
   background-color: color-mix(in srgb, var(--bg-color, #f5f6f8) 72%, transparent) !important;
   background-color: color-mix(in srgb, var(--bg-color, #f5f6f8) var(--wp-glass-opacity, 72%), transparent) !important;
   -webkit-backdrop-filter: blur(14px) saturate(1.4);
@@ -356,15 +358,6 @@ img {
 /* 图表样式 */
 .md-diagram {
   opacity: 0.8;
-}
-
-/* 工具提示 */
-.pref-tooltip {
-  background-color: color-mix(in srgb, var(--bg-color, #f5f6f8) 18%, transparent) !important;
-  -webkit-backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(var(--wp-backdrop-blur, 10px));
-  backdrop-filter: blur(10px);
-  backdrop-filter: blur(var(--wp-backdrop-blur, 10px));
 }
 
 /* ------------------------移动端------------------------ */

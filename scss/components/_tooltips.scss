@@ -1,8 +1,0 @@
-/* 工具提示 */
-.pref-tooltip {
-  background-color: color-mix(in srgb, var(--bg-color, #f5f6f8) 18%, transparent) !important;
-  -webkit-backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(var(--wp-backdrop-blur, 10px));
-  backdrop-filter: blur(10px);
-  backdrop-filter: blur(var(--wp-backdrop-blur, 10px));
-}
