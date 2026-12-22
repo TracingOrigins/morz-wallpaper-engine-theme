@@ -1,6 +1,7 @@
 @use "mixins" as m;
 
 /* 弹出层玻璃模糊：backdrop-filter 让它背后的内容（壁纸/正文）模糊。 */
+.morz-lock,
 .modal,
 .modal-prefs,
 .menu,
