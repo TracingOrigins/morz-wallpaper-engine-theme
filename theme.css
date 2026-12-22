@@ -210,8 +210,13 @@ body {
 /* 兼容社区插件 */
 .morz-pet-menu.visible,
 .mzt-popup,
+.mzt-dialog-card,
+.bp-menu,
+.bp-dialog,
 [class$=-pop],
-[class*="-pop "] {
+[class*="-pop "],
+[class$=-dialog],
+[class*="-dialog "] {
   background-color: color-mix(in srgb, var(--bg-color, #f5f6f8) 72%, transparent) !important;
   background-color: color-mix(in srgb, var(--bg-color, #f5f6f8) var(--wp-glass-opacity, 72%), transparent) !important;
   -webkit-backdrop-filter: blur(14px) saturate(1.4);
