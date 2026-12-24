@@ -19,7 +19,7 @@
 .dv-scroll thead th,
 .dv-scroll tbody td.dv-select-cell,
 .dv-scroll tbody td.dv-name-cell {
-  background-color: var(--ui-bg) !important;
+  background: var(--ui-bg) !important;
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
 }
@@ -29,7 +29,7 @@
   .dv-scroll thead th,
   .dv-scroll tbody td.dv-select-cell,
   .dv-scroll tbody td.dv-name-cell {
-    background-color: var(--bg-color) !important;
+    background: var(--bg-color) !important;
   }
 }
 

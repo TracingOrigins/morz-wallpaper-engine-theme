@@ -107,12 +107,6 @@ settings:
     type: class-toggle
     default: false
   -
-    id: wp-blur-app
-    title: Blur app behind context menu
-    title.zh: 弹出菜单出现时模糊应用背景
-    type: class-toggle
-    default: false
-  -
     id: morz-caret-off
     title: Disable theme cursor
     title.zh: 关闭主题光标美化
@@ -176,84 +170,42 @@ body {
   background-position: center;
   background-repeat: no-repeat;
   background-attachment: fixed;
-  --ui-bg: color-mix(in srgb, var(--bg-color, #f5f6f8) 30%, transparent);
-  --ui-panel: color-mix(in srgb, var(--bg-color, #f5f6f8) 30%, transparent);
 }
 
-/* 弹出层玻璃模糊：backdrop-filter 让它背后的内容（壁纸/正文）模糊。 */
-.morz-lock,
-.modal,
-.modal-prefs,
-.menu,
-.popup-menu,
-.popover,
-.history-popover,
-.palette,
-.prefs-theme-market,
-.plugin-manager,
-.outline-rail,
-.pref-tooltip,
-.morz-search-panel.cm-panel {
-  background-color: color-mix(in srgb, var(--bg-color, #f5f6f8) 72%, transparent) !important;
-  background-color: color-mix(in srgb, var(--bg-color, #f5f6f8) var(--wp-glass-opacity, 72%), transparent) !important;
-  -webkit-backdrop-filter: blur(14px) saturate(1.4);
-  -webkit-backdrop-filter: blur(var(--wp-glass-blur, 14px)) saturate(1.4);
-  backdrop-filter: blur(14px) saturate(1.4);
-  backdrop-filter: blur(var(--wp-glass-blur, 14px)) saturate(1.4);
-}
-
-.drop-overlay,
-.palette-backdrop,
-.modal-backdrop {
-  background-color: color-mix(in srgb, var(--bg-color) 18%, transparent) !important;
+/* 弹出层磨砂玻璃效果 */
+/* 笔记属性区域，输入建议列表 */
+.md-suggest,
+.bp-suggest,
+[role=dialog],
+[role=menu],
+[role=navigation] {
+  --ui-bg: color-mix(in srgb, var(--bg-color) 30%, transparent) !important;
+  --ui-panel: color-mix(in srgb, var(--side-bar-bg-color) 30%, transparent) !important;
+  --ui-popover-bg: var(--ui-bg) !important;
+  background: color-mix(in srgb, var(--bg-color) var(--wp-glass-opacity, 72%), transparent) !important;
+  -webkit-backdrop-filter: blur(var(--wp-glass-blur, 14px)) saturate(1.4) !important;
+  backdrop-filter: blur(var(--wp-glass-blur, 14px)) saturate(1.4) !important;
 }
 
 /* 兼容社区插件 */
-.morz-pet-menu.visible,
-.mzt-popup,
-.mzt-dialog-card,
-.bp-menu,
-.bp-dialog,
-[class$=-pop],
-[class*="-pop "],
-[class$=-dialog],
-[class*="-dialog "] {
-  background-color: color-mix(in srgb, var(--bg-color, #f5f6f8) 72%, transparent) !important;
-  background-color: color-mix(in srgb, var(--bg-color, #f5f6f8) var(--wp-glass-opacity, 72%), transparent) !important;
-  -webkit-backdrop-filter: blur(14px) saturate(1.4);
-  -webkit-backdrop-filter: blur(var(--wp-glass-blur, 14px)) saturate(1.4);
-  backdrop-filter: blur(14px) saturate(1.4);
-  backdrop-filter: blur(var(--wp-glass-blur, 14px)) saturate(1.4);
+/* 社区插件-天气 */
+.mw-panel .mw-card {
+  background: color-mix(in srgb, var(--bg-color) 18%, transparent) !important;
 }
 
-/* 遮罩层：弹出菜单/命令面板/模态框出现时铺在应用上的那一层。
-   给它 backdrop-filter，模糊的是它背后的整个应用（壁纸/正文/侧栏）。 */
+/* 弹框遮罩层：半透明 + 毛玻璃 */
+.drop-overlay,
+.palette-backdrop,
+.modal-backdrop {
+  background: color-mix(in srgb, var(--bg-color) 18%, transparent) !important;
+}
+
 body.wp-blur-backdrop .drop-overlay,
 body.wp-blur-backdrop .palette-backdrop,
-body.wp-blur-backdrop .modal-backdrop {
-  -webkit-backdrop-filter: blur(10px);
+body.wp-blur-backdrop .modal-backdrop,
+body.wp-blur-backdrop .mzt-dialog-layer {
   -webkit-backdrop-filter: blur(var(--wp-backdrop-blur, 10px));
-  backdrop-filter: blur(10px);
   backdrop-filter: blur(var(--wp-backdrop-blur, 10px));
-}
-
-/* 弹出菜单出现时模糊应用主体 #app（palette / modal 不影响 #app）。 */
-body.wp-blur-app:has(.popup-menu) #app,
-body.wp-blur-app:has(.history-popover) #app {
-  -webkit-filter: blur(10px);
-  -webkit-filter: blur(var(--wp-backdrop-blur, 10px));
-  filter: blur(10px);
-  filter: blur(var(--wp-backdrop-blur, 10px));
-}
-
-/* 同时在 #app 上盖一层半透明遮罩（用伪元素，不动 DOM），只在右键菜单出现时。 */
-body.wp-blur-app:has(.popup-menu) #app::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  background-color: color-mix(in srgb, var(--bg-color, #f5f6f8) 22%, transparent) !important;
 }
 
 /* 亮色壁纸：非暗色即亮色，由「亮色壁纸」下拉给 body 加 class。 */
@@ -292,22 +244,72 @@ body:not(.theme-dark).wp-l-5 {
   border-bottom-color: #d9dde3;
 }
 
-/* 编辑区不铺自己的背景图，让 body 壁纸透出来 */
-.editor-pane {
-  background-image: none;
-}
-
-/* 标题栏、左侧栏、右侧栏、空白页 样式修改 */
+/* 让标题栏、侧栏等界面层透出壁纸；颜色仍取当前主题的底色 */
+.app,
 .titlebar,
 .sidebar,
-.right-panel.visible,
-.empty-state {
-  background: var(--ui-bg);
+.empty-state,
+.editor-pane,
+.right-panel,
+.statusbar {
+  background: color-mix(in srgb, var(--bg-color) 30%, transparent) !important;
+}
+
+/* 附件预览区，背景透明 */
+.editor-pane .attachment-view {
+  background: transparent !important;
+}
+
+/* 设置界面，按钮颜色 */
+.modal.modal-wide .theme-market-open,
+.modal.modal-wide .plugins-market,
+.modal.modal-wide .pref-switch:checked:after,
+.modal.modal-wide .pref-checkbox:checked:after,
+.modal.modal-wide .pref-theme-apply,
+.modal.theme-market-modal .button-primary,
+.modal.plugin-market-modal .button-primary {
+  --ui-bg: var(--bg-color) !important;
+}
+
+/* 笔记属性区域，输入框和下拉菜单 */
+.md-props-input,
+.md-props-select {
+  --ui-bg: color-mix(in srgb, var(--bg-color) 30%, transparent) !important;
+}
+
+/* 所有页面，原生下拉菜单选项样式修改 */
+select option {
+  color: color-mix(in srgb, var(--text-color) 80%, transparent) !important;
+  background: color-mix(in srgb, var(--ui-accent) 5%, transparent) !important;
+}
+
+select,
+select::picker(select) {
+  appearance: base-select;
+}
+
+select option:hover {
+  color: color-mix(in srgb, var(--text-color) 80%, transparent) !important;
+  background: color-mix(in srgb, var(--ui-accent) 40%, transparent) !important;
+}
+
+/* 工具栏 */
+.toolbar-bar {
+  background: color-mix(in srgb, var(--bg-color) 30%, transparent) !important;
+  background-image: none !important;
+}
+
+/* 代码编辑器：使用透明背景 */
+.editor-pane::before,
+.editor-groups::before,
+.cm-content::before,
+.cm-editor {
+  background: transparent !important;
 }
 
 /* 标签页 */
 .tab.active {
-  background: color-mix(in srgb, var(--ui-active) 50%, transparent);
+  background: color-mix(in srgb, var(--ui-active) 70%, transparent);
 }
 
 /* 表格斑马纹 */
@@ -331,7 +333,7 @@ body:not(.theme-dark).wp-l-5 {
 .dv-scroll thead th,
 .dv-scroll tbody td.dv-select-cell,
 .dv-scroll tbody td.dv-name-cell {
-  background-color: var(--ui-bg) !important;
+  background: var(--ui-bg) !important;
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
 }
@@ -341,7 +343,7 @@ body:not(.theme-dark).wp-l-5 {
   .dv-scroll thead th,
   .dv-scroll tbody td.dv-select-cell,
   .dv-scroll tbody td.dv-name-cell {
-    background-color: var(--bg-color) !important;
+    background: var(--bg-color) !important;
   }
 }
 /* 数据列内容过长时省略，避免溢到右侧相邻列。 */
@@ -373,10 +375,8 @@ img {
 .is-mobile .mobile-toolbar,
 .is-mobile .mobile-toolbar-panel,
 .is-mobile .formatbar {
-  background-color: color-mix(in srgb, var(--bg-color, #f5f6f8) 18%, transparent) !important;
-  -webkit-backdrop-filter: blur(10px);
+  background: color-mix(in srgb, var(--bg-color, #f5f6f8) 18%, transparent) !important;
   -webkit-backdrop-filter: blur(var(--wp-backdrop-blur, 10px));
-  backdrop-filter: blur(10px);
   backdrop-filter: blur(var(--wp-backdrop-blur, 10px));
 }
 
