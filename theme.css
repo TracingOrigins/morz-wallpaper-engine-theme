@@ -261,13 +261,7 @@ body:not(.theme-dark).wp-l-5 {
 }
 
 /* 设置界面，按钮颜色 */
-.modal.modal-wide .theme-market-open,
-.modal.modal-wide .plugins-market,
-.modal.modal-wide .pref-switch:checked:after,
-.modal.modal-wide .pref-checkbox:checked:after,
-.modal.modal-wide .pref-theme-apply,
-.modal.theme-market-modal .button-primary,
-.modal.plugin-market-modal .button-primary {
+button {
   --ui-bg: var(--bg-color) !important;
 }
 
