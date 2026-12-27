@@ -1,3 +1,8 @@
+/* headings 槽位：h1–h6 字号、字重、颜色、间距、装饰。 */
 /* 石墨 · 亮色排版 */
+:root {
+  --h6-color: #5e646b;
+}
+
 #write h1, #write h2, #write h3, #write h4 { color: #23262a; }
 #write h1, #write h2 { border-bottom-color: #d9dde3; }

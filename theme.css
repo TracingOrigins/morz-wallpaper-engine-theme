@@ -1,177 +1,36 @@
 @charset "UTF-8";
 /* Morz "Wallpaper Engine" — 壁纸引擎。
-   基于「石墨」的中性灰 + 低饱和蓝配色，改用壁纸背景 + 半透明界面层。 */
-/* @settings
-name: 壁纸引擎
-id: wallpaper-engine
-settings:
-  # BEGIN GENERATED WALLPAPER SETTINGS
-  -
-    id: wallpaper-light
-    title: Light wallpaper
-    title.zh: 亮色壁纸
-    type: class-select
-    allowEmpty: false
-    default: wp-l-1
-    options:
-      -
-        label: "1"
-        value: wp-l-1
-      -
-        label: "2"
-        value: wp-l-2
-      -
-        label: "3"
-        value: wp-l-3
-      -
-        label: "4"
-        value: wp-l-4
-      -
-        label: "5"
-        value: wp-l-5
-  -
-    id: wallpaper-dark
-    title: Dark wallpaper
-    title.zh: 暗色壁纸
-    type: class-select
-    allowEmpty: false
-    default: wp-d-1
-    options:
-      -
-        label: "1"
-        value: wp-d-1
-      -
-        label: "2"
-        value: wp-d-2
-      -
-        label: "3"
-        value: wp-d-3
-      -
-        label: "4"
-        value: wp-d-4
-      -
-        label: "5"
-        value: wp-d-5
-  # END GENERATED WALLPAPER SETTINGS
-  -
-    id: primary-color
-    title: Accent color
-    title.zh: 强调色
-    type: variable-themed-color
-    default-light: '#3f6fb5'
-    default-dark: '#7aa7f7'
-  -
-    id: wp-veil
-    type: variable-number-slider
-    title: Wallpaper veil
-    title.zh: 壁纸遮罩浓度
-    default: 35
-    min: 0
-    max: 85
-    step: 5
-    format: '%'
-  -
-    id: wp-glass-blur
-    type: variable-number-slider
-    title: Glass blur
-    title.zh: 弹出层模糊程度
-    default: 14
-    min: 0
-    max: 30
-    step: 1
-    format: px
-  -
-    id: wp-glass-opacity
-    type: variable-number-slider
-    title: Glass opacity
-    title.zh: 弹出层底色浓度
-    default: 72
-    min: 0
-    max: 100
-    step: 1
-    format: '%'
-  -
-    id: wp-backdrop-blur
-    type: variable-number-slider
-    title: Backdrop blur
-    title.zh: 遮罩层模糊程度
-    default: 10
-    min: 0
-    max: 30
-    step: 1
-    format: px
-  -
-    id: wp-blur-backdrop
-    title: Blur dialog backdrops
-    title.zh: 弹框背景模糊（遮罩层毛玻璃）
-    type: class-toggle
-    default: false
-  -
-    id: morz-caret-off
-    title: Disable theme cursor
-    title.zh: 关闭主题光标美化
-    type: class-toggle
-    default: false
-*/
-/* 石墨 · 亮色配色 */
-:root {
-  --bg-color: #f5f6f8;
-  --text-color: #2a2d31;
-  --side-bar-bg-color: #eceef1;
-  --control-text-color: #61666d;
-  --item-hover-bg-color: rgba(20, 30, 40, 0.05);
-  --active-file-bg-color: #e3e7ec;
-  --primary-color: #3f6fb5;
-  --select-text-bg-color: #cfe0f7;
-  --window-border: 1px solid #d9dde3;
-  --caret-color: #1f2328;
-  --code-block-bg: #eff1f4;
-  --code-block-border: #d9dde3;
-  --inline-code-bg: #e9ecf0;
-  --blockquote-border: #c3c8cf;
-  --blockquote-color: #5e646b;
-  --hr-color: #d9dde3;
-  --table-border-color: #d9dde3;
-  --table-stripe-bg: #f0f2f5;
-  --md-char-color: #8b939c;
-  --meta-content-color: #767d85;
-  --mark-bg-color: #f3e2a0;
-  --link-color: #3f6fb5;
-  --tag-color: #3f6fb5;
-  --meta-block-bg: #eff1f4;
-  --kbd-bg: #edf0f3;
-  --kbd-border: #d4d9df;
-  --h6-color: #5e646b;
-  --cm-keyword: #a626a4;
-  --cm-number: #986801;
-  --cm-def: #4078c0;
-  --cm-type: #c18401;
-  --cm-property: #4078c0;
-  --cm-operator: #0184bc;
-  --cm-comment: #a0a1a7;
-  --cm-string: #50a14f;
-  --cm-string-2: #0184bc;
-  --cm-meta: #986801;
-  --cm-builtin: #4078c0;
-  --cm-tag: #e45649;
-  --cm-attribute: #986801;
-  --cm-header: #e45649;
-  color-scheme: light;
-}
-
-/* 壁纸背景：遮罩层垫在图片前（提升文字对比），界面层再半透明叠在其上。
-   用 --wp-image（避开旧 wallpaper-url 可能残留的内联值）；图片用压缩副本，确保能内联。
-   --wp-veil / --wp-glass-* 由 Style Settings 滑杆写到 body 内联变量。 */
+   基于「石墨」的中性灰 + 低饱和蓝配色，改用壁纸背景 + 半透明界面层。
+   本文件是 base：壁纸图片 URL（相对 assets/ 路径）、主题光标与未进入槽位的外壳规则；
+   11 个可混搭槽位及其 @settings 由 scss/slots/ 编译到 modules/。 */
+/* 亮色壁纸：非暗色即亮色，由「亮色壁纸」下拉给 body 加 class。
+   图片 URL 放在 base（theme.css）中，确保相对 assets/ 路径解析与整包主题一致。 */
+/* BEGIN GENERATED WALLPAPERS */
 body {
-  /* 遮罩色 = 当前模式的底色，浓度由滑杆控制；亮色偏白、暗色偏深，自动适应主题。 */
-  --wp-veil-color: color-mix(in srgb, var(--bg-color, #f5f6f8) var(--wp-veil, 35%), transparent);
-  background-image: linear-gradient(var(--wp-veil-color), var(--wp-veil-color)), var(--wp-image, var(--wp-default-image));
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  background-attachment: fixed;
+  --wp-default-image: url("assets/light/1.jpg");
 }
 
+body:not(.theme-dark).wp-l-1 {
+  --wp-image: url("assets/light/1.jpg");
+}
+
+body:not(.theme-dark).wp-l-2 {
+  --wp-image: url("assets/light/2.jpg");
+}
+
+body:not(.theme-dark).wp-l-3 {
+  --wp-image: url("assets/light/3.jpg");
+}
+
+body:not(.theme-dark).wp-l-4 {
+  --wp-image: url("assets/light/4.jpg");
+}
+
+body:not(.theme-dark).wp-l-5 {
+  --wp-image: url("assets/light/5.jpg");
+}
+
+/* END GENERATED WALLPAPERS */
 /* 弹出层磨砂玻璃效果 */
 /* 笔记属性区域，输入建议列表 */
 .md-suggest,
@@ -208,67 +67,17 @@ body.wp-blur-backdrop .mzt-dialog-layer {
   backdrop-filter: blur(var(--wp-backdrop-blur, 10px));
 }
 
-/* 亮色壁纸：非暗色即亮色，由「亮色壁纸」下拉给 body 加 class。 */
-/* BEGIN GENERATED WALLPAPERS */
-body {
-  --wp-default-image: url("assets/light/1.jpg");
-}
-
-body:not(.theme-dark).wp-l-1 {
-  --wp-image: url("assets/light/1.jpg");
-}
-
-body:not(.theme-dark).wp-l-2 {
-  --wp-image: url("assets/light/2.jpg");
-}
-
-body:not(.theme-dark).wp-l-3 {
-  --wp-image: url("assets/light/3.jpg");
-}
-
-body:not(.theme-dark).wp-l-4 {
-  --wp-image: url("assets/light/4.jpg");
-}
-
-body:not(.theme-dark).wp-l-5 {
-  --wp-image: url("assets/light/5.jpg");
-}
-
-/* END GENERATED WALLPAPERS */
-/* 石墨 · 亮色排版 */
-#write h1, #write h2, #write h3, #write h4 {
-  color: #23262a;
-}
-
-#write h1, #write h2 {
-  border-bottom-color: #d9dde3;
-}
-
-/* 让标题栏、侧栏等界面层透出壁纸；颜色仍取当前主题的底色 */
+/* 暂未进入 11 个槽位的应用外壳规则，保留在 base（theme.css）中。 */
+/* 让主界面与空状态透出壁纸；颜色仍取当前主题的底色 */
 .app,
-.titlebar,
-.sidebar,
 .empty-state,
-.editor-pane,
-.right-panel,
-.statusbar {
+.right-panel {
   background: color-mix(in srgb, var(--bg-color) 30%, transparent) !important;
-}
-
-/* 附件预览区，背景透明 */
-.editor-pane .attachment-view {
-  background: transparent !important;
 }
 
 /* 设置界面，按钮颜色 */
 button {
   --ui-bg: var(--bg-color) !important;
-}
-
-/* 笔记属性区域，输入框和下拉菜单 */
-.md-props-input,
-.md-props-select {
-  --ui-bg: color-mix(in srgb, var(--bg-color) 30%, transparent) !important;
 }
 
 /* 所有页面，原生下拉菜单选项样式修改 */
@@ -293,78 +102,8 @@ select option:hover {
   background-image: none !important;
 }
 
-/* 代码编辑器：使用透明背景 */
-.editor-pane::before,
-.editor-groups::before,
-.cm-content::before,
-.cm-editor {
-  background: transparent !important;
-}
-
-/* 标签页 */
-.tab.active {
-  background: color-mix(in srgb, var(--ui-active) 70%, transparent);
-}
-
-/* 表格斑马纹 */
-.md-table th,
-.morz-dataview th {
-  background: color-mix(in srgb, currentColor 7%, transparent) !important;
-}
-
-.md-table tr:nth-child(2n),
-.morz-dataview tr:nth-child(2n) {
-  background: color-mix(in srgb, var(--table-stripe-bg, #f8f8f8) 50%, transparent) !important;
-}
-
-.md-table tr:nth-child(even) td,
-.morz-dataview tr:nth-child(even) td {
-  background: transparent !important;
-}
-
-/* 固定表头/固定左列：用背景模糊隐藏滚到下面的内容，而不是铺实底。
-   dv-scroll 是数据库视图的滚动容器，前两列（选择框 + 文件名）被固定。 */
-.dv-scroll thead th,
-.dv-scroll tbody td.dv-select-cell,
-.dv-scroll tbody td.dv-name-cell {
-  background: var(--ui-bg) !important;
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
-}
-
-/* 不支持 backdrop-filter 时退回实底，避免内容透出。 */
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .dv-scroll thead th,
-  .dv-scroll tbody td.dv-select-cell,
-  .dv-scroll tbody td.dv-name-cell {
-    background: var(--bg-color) !important;
-  }
-}
-/* 数据列内容过长时省略，避免溢到右侧相邻列。 */
-.dv-scroll td[data-field] {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-/* 代码块样式 */
-.md-live #write .cm-line.md-fences.md-code-line {
-  background: color-mix(in srgb, var(--code-block-bg, #f8f8f8) 50%, transparent);
-}
-
-/* 图片样式 */
-img {
-  opacity: 0.8;
-}
-
-/* 图表样式 */
-.md-diagram {
-  opacity: 0.8;
-}
-
 /* ------------------------移动端------------------------ */
-/* 左侧边栏 */
-.is-mobile .sidebar,
+/* 右侧面板、移动端工具栏与格式栏（左侧边栏在 modules/sidebar.css） */
 .is-mobile .right-panel,
 .is-mobile .mobile-toolbar,
 .is-mobile .mobile-toolbar-panel,
@@ -377,4 +116,9 @@ img {
 /* 移动端格式栏：更多按钮 */
 .is-mobile .formatbar-button.fb-more {
   background: color-mix(in srgb, var(--bg-color, #f5f6f8) 72%, transparent) !important;
+}
+
+/* 主题光标（base 不可被混搭替换） */
+:root {
+  --caret-color: #1f2328;
 }

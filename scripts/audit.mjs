@@ -3,11 +3,29 @@ import path from 'node:path';
 import { ROOT, DIST, isMain } from './lib.mjs';
 
 const REQUIRED_FILES = ['manifest.json', 'theme.css', 'theme-dark.css', 'preview.png'];
-const REQUIRED_DIRS = ['assets', 'assets/light', 'assets/dark'];
+const REQUIRED_DIRS = ['assets', 'assets/light', 'assets/dark', 'modules'];
+const SLOTS = [
+  'colors',
+  'typography',
+  'headings',
+  'code',
+  'lists',
+  'quote',
+  'tables',
+  'misc',
+  'sidebar',
+  'titlebar',
+  'statusbar',
+];
+const MODULE_NAME = new RegExp(`^(${SLOTS.join('|')})(?:-(dark|light))?\\.css$`);
 const MODES = ['light', 'dark'];
 
 function readJson(file) {
   return JSON.parse(fs.readFileSync(file, 'utf8'));
+}
+
+function readCss(file) {
+  return fs.readFileSync(file, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
 }
 
 function auditManifest(manifest, pkg, failures) {
@@ -22,6 +40,13 @@ function auditManifest(manifest, pkg, failures) {
   if (manifest.dark !== 'theme-dark.css') failures.push('manifest.dark 必须为 theme-dark.css');
   if (pkg.version !== manifest.version) {
     failures.push(`package.json 版本 ${pkg.version} 与 manifest ${manifest.version} 不一致`);
+  }
+
+  if (!Array.isArray(manifest.slots) || SLOTS.some((slot) => !manifest.slots.includes(slot))) {
+    failures.push('manifest.slots 必须包含全部 11 个槽位');
+  } else {
+    const unknown = manifest.slots.filter((slot) => !SLOTS.includes(slot));
+    if (unknown.length) failures.push(`manifest.slots 包含未知槽位：${unknown.join(', ')}`);
   }
 }
 
@@ -45,14 +70,70 @@ function auditDistFiles(failures) {
   const entries = fs.readdirSync(DIST, { withFileTypes: true });
   const unexpected = entries
     .map((entry) => entry.name)
-    .filter((name) => !REQUIRED_FILES.includes(name) && name !== 'assets');
+    .filter((name) => !REQUIRED_FILES.includes(name) && !['assets', 'modules'].includes(name));
   if (unexpected.length) failures.push(`dist/ 包含多余条目：${unexpected.join(', ')}`);
 }
 
+function auditCssRules(css, label, failures) {
+  if (/@layer\b/i.test(css)) failures.push(`${label} 不允许使用 @layer`);
+  if (/--mz-[a-z0-9-]+\s*:/i.test(css)) failures.push(`${label} 不允许覆盖 --mz-* 结构 token`);
+  if (/@import\b[^;]*(?:https?:)?\/\//i.test(css)) failures.push(`${label} 不允许远程 @import`);
+  if (/@font-face\b[^}]*(?:https?:)?\/\//i.test(css)) failures.push(`${label} 不允许远程 @font-face`);
+
+  for (const match of css.matchAll(/([^{}]+)\{/g)) {
+    const selectors = match[1].split(',').map((part) => part.trim());
+    const wildcard = selectors.some(
+      (selector) => selector === '*' || selector === 'html' || selector === 'body' || selector.startsWith('*.'),
+    );
+    if (wildcard) failures.push(`${label} 不允许 * / html / body 通配规则：${selectors.join(', ')}`);
+  }
+}
+
+function auditModules(failures) {
+  const modulesDir = path.join(DIST, 'modules');
+  if (!fs.existsSync(modulesDir) || !fs.statSync(modulesDir).isDirectory()) return;
+
+  for (const slot of SLOTS) {
+    const file = path.join(modulesDir, `${slot}.css`);
+    if (!fs.existsSync(file)) failures.push(`缺少槽位：dist/modules/${slot}.css`);
+    else if (fs.statSync(file).size === 0) failures.push(`dist/modules/${slot}.css 为空`);
+  }
+
+  for (const entry of fs.readdirSync(modulesDir, { withFileTypes: true })) {
+    if (!entry.isFile()) {
+      failures.push(`dist/modules/ 包含非文件条目：${entry.name}`);
+      continue;
+    }
+    const match = MODULE_NAME.exec(entry.name);
+    if (!match) {
+      failures.push(`dist/modules/ 文件名不合法：${entry.name}`);
+      continue;
+    }
+    const [slot, patch] = [match[1], match[2]];
+    if (patch) {
+      const base = path.join(modulesDir, `${slot}.css`);
+      if (!fs.existsSync(base)) failures.push(`dist/modules/${entry.name} 缺少对应主文件 ${slot}.css`);
+    }
+    auditCssRules(readCss(path.join(modulesDir, entry.name)), `dist/modules/${entry.name}`, failures);
+  }
+}
+
+function auditBaseCss(failures) {
+  for (const name of ['theme.css', 'theme-dark.css']) {
+    const file = path.join(DIST, name);
+    if (fs.existsSync(file)) auditCssRules(readCss(file), `dist/${name}`, failures);
+  }
+}
+
 function auditWallpapers(failures) {
+  const cssByMode = {
+    light: 'theme.css',
+    dark: 'theme-dark.css',
+  };
+
   for (const mode of MODES) {
     const dir = path.join(DIST, 'assets', mode);
-    const cssName = mode === 'light' ? 'theme.css' : 'theme-dark.css';
+    const cssName = cssByMode[mode];
     const cssFile = path.join(DIST, cssName);
     if (!fs.existsSync(dir) || !fs.existsSync(cssFile)) continue;
 
@@ -98,6 +179,8 @@ export function runAudit() {
 
   auditManifest(manifest, pkg, failures);
   auditDistFiles(failures);
+  auditBaseCss(failures);
+  auditModules(failures);
   auditWallpapers(failures);
 
   return failures;

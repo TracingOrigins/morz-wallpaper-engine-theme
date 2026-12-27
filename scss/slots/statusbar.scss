@@ -1,0 +1,4 @@
+/* statusbar 槽位：状态栏。 */
+.statusbar {
+  background: var(--ui-statusbar-bg, color-mix(in srgb, var(--bg-color) 30%, transparent)) !important;
+}

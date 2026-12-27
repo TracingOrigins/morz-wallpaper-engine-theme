@@ -8,6 +8,21 @@
   "repo": "TracingOrigins/morz-wallpaper-engine-theme",
   "homepage": "https://github.com/TracingOrigins/morz-wallpaper-engine-theme",
   "modes": ["light", "dark"],
+  "light": "theme.css",
   "dark": "theme-dark.css",
+  "minAppVersion": "0.4.0",
+  "slots": [
+    "colors",
+    "typography",
+    "headings",
+    "code",
+    "lists",
+    "quote",
+    "tables",
+    "misc",
+    "sidebar",
+    "titlebar",
+    "statusbar"
+  ],
   "preview": "preview.png"
 }

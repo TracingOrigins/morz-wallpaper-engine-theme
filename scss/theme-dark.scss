@@ -1,5 +1,10 @@
-/* Wallpaper — dark variant. 基于「石墨」暗色配色 + 壁纸背景 + 半透明界面层。 */
-@use "base/variables-dark";
-@use "base/wallpaper-dark";
+/* Wallpaper — dark variant. base 暗色补丁：暗色壁纸 URL 与主题光标。
+   配色与壁纸背景的暗色规则在 modules/colors-dark.css，标题暗色规则在 modules/headings-dark.css。 */
 @use "generated/wallpapers-dark";
-@use "base/typography-dark";
+
+:root {
+  --caret-color: #ffffff;
+  /* 石墨光标：细白的铅笔尖，节奏稳定；不加光晕。 */
+  --caret-width: 2px;
+  --caret-blink: 1.15s;
+}

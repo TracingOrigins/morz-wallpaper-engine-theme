@@ -1,4 +1,5 @@
-/* 亮色壁纸：非暗色即亮色，由「亮色壁纸」下拉给 body 加 class。 */
+/* 亮色壁纸：非暗色即亮色，由「亮色壁纸」下拉给 body 加 class。
+   图片 URL 放在 base（theme.css）中，确保相对 assets/ 路径解析与整包主题一致。 */
 /* BEGIN GENERATED WALLPAPERS */
 body { --wp-default-image: url("assets/light/1.jpg"); }
 body:not(.theme-dark).wp-l-1 { --wp-image: url("assets/light/1.jpg"); }

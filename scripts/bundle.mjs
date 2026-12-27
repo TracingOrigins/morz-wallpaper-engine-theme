@@ -5,7 +5,7 @@ import { hasWallpaperSources, runCompress, wallpaperNames } from './compress.mjs
 import { runCompile } from './compile.mjs';
 
 const STATIC_FILES = ['manifest.json', 'preview.png'];
-const OUTPUT_FILES = ['theme.css', 'theme-dark.css', 'assets', ...STATIC_FILES];
+const OUTPUT_FILES = ['theme.css', 'theme-dark.css', 'modules', 'assets', ...STATIC_FILES];
 const SETTINGS_BEGIN = '  # BEGIN GENERATED WALLPAPER SETTINGS';
 const SETTINGS_END = '  # END GENERATED WALLPAPER SETTINGS';
 const CSS_BEGIN = '/* BEGIN GENERATED WALLPAPERS */';
@@ -42,6 +42,7 @@ function buildSettingsBlock(namesByMode) {
       `    id: ${id}`,
       `    title: ${title}`,
       `    title.zh: ${titleZh}`,
+      '    slot: colors',
       '    type: class-select',
       '    allowEmpty: false',
       `    default: ${prefix}-1`,
@@ -79,7 +80,7 @@ function replaceInFile(file, begin, end, replacement) {
 
 function updateGeneratedCss(namesByMode) {
   replaceInFile(
-    path.join(ROOT, 'scss', 'base', '_settings.scss'),
+    path.join(ROOT, 'scss', 'slots', 'colors.scss'),
     SETTINGS_BEGIN,
     SETTINGS_END,
     buildSettingsBlock(namesByMode),

@@ -1,0 +1,51 @@
+/* 暂未进入 11 个槽位的应用外壳规则，保留在 base（theme.css）中。 */
+
+/* 让主界面与空状态透出壁纸；颜色仍取当前主题的底色 */
+.app,
+.empty-state,
+.right-panel {
+  background: color-mix(in srgb, var(--bg-color) 30%, transparent) !important;
+}
+
+/* 设置界面，按钮颜色 */
+button {
+  --ui-bg: var(--bg-color) !important;
+}
+
+/* 所有页面，原生下拉菜单选项样式修改 */
+select option {
+  color: color-mix(in srgb, var(--text-color) 80%, transparent) !important;
+  background: color-mix(in srgb, var(--ui-accent) 5%, transparent) !important;
+}
+
+select,
+select::picker(select) {
+  appearance: base-select;
+}
+
+select option:hover {
+  color: color-mix(in srgb, var(--text-color) 80%, transparent) !important;
+  background: color-mix(in srgb, var(--ui-accent) 40%, transparent) !important;
+}
+
+/* 工具栏 */
+.toolbar-bar {
+  background: color-mix(in srgb, var(--bg-color) 30%, transparent) !important;
+  background-image: none !important;
+}
+
+/* ------------------------移动端------------------------ */
+/* 右侧面板、移动端工具栏与格式栏（左侧边栏在 modules/sidebar.css） */
+.is-mobile .right-panel,
+.is-mobile .mobile-toolbar,
+.is-mobile .mobile-toolbar-panel,
+.is-mobile .formatbar {
+  background: color-mix(in srgb, var(--bg-color, #f5f6f8) 18%, transparent) !important;
+  -webkit-backdrop-filter: blur(var(--wp-backdrop-blur, 10px));
+  backdrop-filter: blur(var(--wp-backdrop-blur, 10px));
+}
+
+/* 移动端格式栏：更多按钮 */
+.is-mobile .formatbar-button.fb-more {
+  background: color-mix(in srgb, var(--bg-color, #f5f6f8) 72%, transparent) !important;
+}

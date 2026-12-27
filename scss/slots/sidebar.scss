@@ -1,0 +1,12 @@
+/* sidebar 槽位：侧栏与文件树（外壳背景默认跟随底主题，
+   这里的背景仅用于关闭「背景色跟随主题」时）。 */
+.sidebar {
+  background: var(--ui-panel, color-mix(in srgb, var(--side-bar-bg-color) 30%, transparent)) !important;
+}
+
+/* 移动端左侧边栏 */
+.is-mobile .sidebar {
+  background: color-mix(in srgb, var(--side-bar-bg-color, var(--bg-color, #f5f6f8)) 18%, transparent) !important;
+  -webkit-backdrop-filter: blur(var(--wp-backdrop-blur, 10px));
+  backdrop-filter: blur(var(--wp-backdrop-blur, 10px));
+}

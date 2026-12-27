@@ -1,12 +1,13 @@
 /* @settings
-name: 壁纸引擎
-id: wallpaper-engine
+name: 壁纸引擎 · 配色与壁纸
+id: wallpaper-engine-colors
 settings:
   # BEGIN GENERATED WALLPAPER SETTINGS
   -
     id: wallpaper-light
     title: Light wallpaper
     title.zh: 亮色壁纸
+    slot: colors
     type: class-select
     allowEmpty: false
     default: wp-l-1
@@ -30,6 +31,7 @@ settings:
     id: wallpaper-dark
     title: Dark wallpaper
     title.zh: 暗色壁纸
+    slot: colors
     type: class-select
     allowEmpty: false
     default: wp-d-1
@@ -54,6 +56,7 @@ settings:
     id: primary-color
     title: Accent color
     title.zh: 强调色
+    slot: colors
     type: variable-themed-color
     default-light: '#3f6fb5'
     default-dark: '#7aa7f7'
@@ -62,6 +65,7 @@ settings:
     type: variable-number-slider
     title: Wallpaper veil
     title.zh: 壁纸遮罩浓度
+    slot: colors
     default: 35
     min: 0
     max: 85
@@ -72,6 +76,7 @@ settings:
     type: variable-number-slider
     title: Glass blur
     title.zh: 弹出层模糊程度
+    slot: colors
     default: 14
     min: 0
     max: 30
@@ -82,6 +87,7 @@ settings:
     type: variable-number-slider
     title: Glass opacity
     title.zh: 弹出层底色浓度
+    slot: colors
     default: 72
     min: 0
     max: 100
@@ -92,6 +98,7 @@ settings:
     type: variable-number-slider
     title: Backdrop blur
     title.zh: 遮罩层模糊程度
+    slot: colors
     default: 10
     min: 0
     max: 30
@@ -101,12 +108,37 @@ settings:
     id: wp-blur-backdrop
     title: Blur dialog backdrops
     title.zh: 弹框背景模糊（遮罩层毛玻璃）
-    type: class-toggle
-    default: false
-  -
-    id: morz-caret-off
-    title: Disable theme cursor
-    title.zh: 关闭主题光标美化
+    slot: colors
     type: class-toggle
     default: false
 */
+
+@use "../base/variables";
+@use "../base/wallpaper";
+
+/* 界面派生变量设为半透明，让 body 壁纸透出；外壳槽位也复用这组颜色。 */
+:root {
+  --ui-bg: color-mix(in srgb, var(--bg-color) 30%, transparent);
+  --ui-panel: color-mix(in srgb, var(--bg-color) 30%, transparent);
+  --ui-titlebar-bg: color-mix(in srgb, var(--bg-color) 30%, transparent);
+  --ui-statusbar-bg: color-mix(in srgb, var(--bg-color) 30%, transparent);
+}
+
+/* 纸面与分屏共用表面；编辑区不铺背景图，让壁纸透出来。 */
+.editor-pane {
+  background: color-mix(in srgb, var(--bg-color) 30%, transparent) !important;
+  background-image: none !important;
+}
+
+/* 附件预览区，背景透明 */
+.editor-pane .attachment-view {
+  background: transparent !important;
+}
+
+/* 代码编辑器：使用透明背景 */
+.editor-pane::before,
+.editor-groups::before,
+.cm-content::before,
+.cm-editor {
+  background: transparent !important;
+}

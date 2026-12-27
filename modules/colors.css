@@ -1,0 +1,199 @@
+@charset "UTF-8";
+/* @settings
+name: 壁纸引擎 · 配色与壁纸
+id: wallpaper-engine-colors
+settings:
+  # BEGIN GENERATED WALLPAPER SETTINGS
+  -
+    id: wallpaper-light
+    title: Light wallpaper
+    title.zh: 亮色壁纸
+    slot: colors
+    type: class-select
+    allowEmpty: false
+    default: wp-l-1
+    options:
+      -
+        label: "1"
+        value: wp-l-1
+      -
+        label: "2"
+        value: wp-l-2
+      -
+        label: "3"
+        value: wp-l-3
+      -
+        label: "4"
+        value: wp-l-4
+      -
+        label: "5"
+        value: wp-l-5
+  -
+    id: wallpaper-dark
+    title: Dark wallpaper
+    title.zh: 暗色壁纸
+    slot: colors
+    type: class-select
+    allowEmpty: false
+    default: wp-d-1
+    options:
+      -
+        label: "1"
+        value: wp-d-1
+      -
+        label: "2"
+        value: wp-d-2
+      -
+        label: "3"
+        value: wp-d-3
+      -
+        label: "4"
+        value: wp-d-4
+      -
+        label: "5"
+        value: wp-d-5
+  # END GENERATED WALLPAPER SETTINGS
+  -
+    id: primary-color
+    title: Accent color
+    title.zh: 强调色
+    slot: colors
+    type: variable-themed-color
+    default-light: '#3f6fb5'
+    default-dark: '#7aa7f7'
+  -
+    id: wp-veil
+    type: variable-number-slider
+    title: Wallpaper veil
+    title.zh: 壁纸遮罩浓度
+    slot: colors
+    default: 35
+    min: 0
+    max: 85
+    step: 5
+    format: '%'
+  -
+    id: wp-glass-blur
+    type: variable-number-slider
+    title: Glass blur
+    title.zh: 弹出层模糊程度
+    slot: colors
+    default: 14
+    min: 0
+    max: 30
+    step: 1
+    format: px
+  -
+    id: wp-glass-opacity
+    type: variable-number-slider
+    title: Glass opacity
+    title.zh: 弹出层底色浓度
+    slot: colors
+    default: 72
+    min: 0
+    max: 100
+    step: 1
+    format: '%'
+  -
+    id: wp-backdrop-blur
+    type: variable-number-slider
+    title: Backdrop blur
+    title.zh: 遮罩层模糊程度
+    slot: colors
+    default: 10
+    min: 0
+    max: 30
+    step: 1
+    format: px
+  -
+    id: wp-blur-backdrop
+    title: Blur dialog backdrops
+    title.zh: 弹框背景模糊（遮罩层毛玻璃）
+    slot: colors
+    type: class-toggle
+    default: false
+*/
+/* 石墨 · 亮色配色 */
+:root {
+  --bg-color: #f5f6f8;
+  --text-color: #2a2d31;
+  --side-bar-bg-color: #eceef1;
+  --control-text-color: #61666d;
+  --item-hover-bg-color: rgba(20, 30, 40, 0.05);
+  --active-file-bg-color: #e3e7ec;
+  --primary-color: #3f6fb5;
+  --select-text-bg-color: #cfe0f7;
+  --window-border: 1px solid #d9dde3;
+  --code-block-bg: #eff1f4;
+  --code-block-border: #d9dde3;
+  --inline-code-bg: #e9ecf0;
+  --blockquote-border: #c3c8cf;
+  --blockquote-color: #5e646b;
+  --hr-color: #d9dde3;
+  --table-border-color: #d9dde3;
+  --table-stripe-bg: #f0f2f5;
+  --md-char-color: #8b939c;
+  --meta-content-color: #767d85;
+  --mark-bg-color: #f3e2a0;
+  --link-color: #3f6fb5;
+  --tag-color: #3f6fb5;
+  --meta-block-bg: #eff1f4;
+  --kbd-bg: #edf0f3;
+  --kbd-border: #d4d9df;
+  --cm-keyword: #a626a4;
+  --cm-number: #986801;
+  --cm-def: #4078c0;
+  --cm-type: #c18401;
+  --cm-property: #4078c0;
+  --cm-operator: #0184bc;
+  --cm-comment: #a0a1a7;
+  --cm-string: #50a14f;
+  --cm-string-2: #0184bc;
+  --cm-meta: #986801;
+  --cm-builtin: #4078c0;
+  --cm-tag: #e45649;
+  --cm-attribute: #986801;
+  --cm-header: #e45649;
+  color-scheme: light;
+}
+
+/* 亮色壁纸背景：遮罩层垫在图片前（提升文字对比），界面层再半透明叠在其上。
+   用 --wp-image（避开旧 wallpaper-url 可能残留的内联值）；图片用压缩副本，确保能内联。
+   --wp-veil / --wp-glass-* 由 Style Settings 滑杆写到 body 内联变量。
+   限定 body:not(.theme-dark) 而非裸 body，避免模块里的通配 body 规则。 */
+body:not(.theme-dark) {
+  /* 遮罩色 = 当前模式的底色，浓度由滑杆控制；亮色偏白、暗色偏深，自动适应主题。 */
+  --wp-veil-color: color-mix(in srgb, var(--bg-color, #f5f6f8) var(--wp-veil, 35%), transparent);
+  background-image: linear-gradient(var(--wp-veil-color), var(--wp-veil-color)), var(--wp-image, var(--wp-default-image));
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+/* 界面派生变量设为半透明，让 body 壁纸透出；外壳槽位也复用这组颜色。 */
+:root {
+  --ui-bg: color-mix(in srgb, var(--bg-color) 30%, transparent);
+  --ui-panel: color-mix(in srgb, var(--bg-color) 30%, transparent);
+  --ui-titlebar-bg: color-mix(in srgb, var(--bg-color) 30%, transparent);
+  --ui-statusbar-bg: color-mix(in srgb, var(--bg-color) 30%, transparent);
+}
+
+/* 纸面与分屏共用表面；编辑区不铺背景图，让壁纸透出来。 */
+.editor-pane {
+  background: color-mix(in srgb, var(--bg-color) 30%, transparent) !important;
+  background-image: none !important;
+}
+
+/* 附件预览区，背景透明 */
+.editor-pane .attachment-view {
+  background: transparent !important;
+}
+
+/* 代码编辑器：使用透明背景 */
+.editor-pane::before,
+.editor-groups::before,
+.cm-content::before,
+.cm-editor {
+  background: transparent !important;
+}

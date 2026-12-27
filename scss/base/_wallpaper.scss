@@ -1,7 +1,8 @@
-/* 壁纸背景：遮罩层垫在图片前（提升文字对比），界面层再半透明叠在其上。
+/* 亮色壁纸背景：遮罩层垫在图片前（提升文字对比），界面层再半透明叠在其上。
    用 --wp-image（避开旧 wallpaper-url 可能残留的内联值）；图片用压缩副本，确保能内联。
-   --wp-veil / --wp-glass-* 由 Style Settings 滑杆写到 body 内联变量。 */
-body {
+   --wp-veil / --wp-glass-* 由 Style Settings 滑杆写到 body 内联变量。
+   限定 body:not(.theme-dark) 而非裸 body，避免模块里的通配 body 规则。 */
+body:not(.theme-dark) {
   /* 遮罩色 = 当前模式的底色，浓度由滑杆控制；亮色偏白、暗色偏深，自动适应主题。 */
   --wp-veil-color: color-mix(in srgb, var(--bg-color, #f5f6f8) var(--wp-veil, 35%), transparent);
   background-image:

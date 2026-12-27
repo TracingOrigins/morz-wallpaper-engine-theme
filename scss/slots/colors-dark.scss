@@ -1,0 +1,11 @@
+@use "../base/variables-dark";
+@use "../base/wallpaper-dark";
+
+/* 暗色补丁：石墨暗色配色与暗色壁纸背景由上方 partial 提供，
+   这里补充暗色模式下界面派生变量的兜底值。 */
+body.theme-dark {
+  --ui-bg: color-mix(in srgb, var(--bg-color, #1e1f22) 30%, transparent);
+  --ui-panel: color-mix(in srgb, var(--bg-color, #1e1f22) 30%, transparent);
+  --ui-titlebar-bg: color-mix(in srgb, var(--bg-color, #1e1f22) 30%, transparent);
+  --ui-statusbar-bg: color-mix(in srgb, var(--bg-color, #1e1f22) 30%, transparent);
+}

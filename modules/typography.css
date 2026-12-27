@@ -1,0 +1,6 @@
+@charset "UTF-8";
+/* typography 槽位：正文字体、字号、行高、段距、行宽。
+   当前仅声明字体栈，字号/行高由宿主与用户设置控制。 */
+:root {
+  --text-font: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, "PingFang SC", "Hiragino Sans GB", system-ui, sans-serif;
+}

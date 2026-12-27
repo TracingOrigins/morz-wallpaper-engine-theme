@@ -5,7 +5,7 @@ import { ROOT, DIST, isMain, logDetail, readJson } from './lib.mjs';
 const ENV_PATH = path.join(ROOT, '.env');
 const THEMES_PATH_KEY = 'MORZ_THEMES_PATH=';
 const DEPLOY_FILES = ['manifest.json', 'theme.css', 'theme-dark.css'];
-const DEPLOY_DIRS = ['assets'];
+const DEPLOY_DIRS = ['assets', 'modules'];
 const DEPLOY_ENTRIES = [...DEPLOY_FILES, ...DEPLOY_DIRS];
 
 async function envExists() {

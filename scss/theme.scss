@@ -1,16 +1,10 @@
 /* Morz "Wallpaper Engine" — 壁纸引擎。
-   基于「石墨」的中性灰 + 低饱和蓝配色，改用壁纸背景 + 半透明界面层。 */
-@use "base/settings";
-@use "base/variables";
-@use "base/wallpaper";
+   基于「石墨」的中性灰 + 低饱和蓝配色，改用壁纸背景 + 半透明界面层。
+   本文件是 base：壁纸图片 URL（相对 assets/ 路径）、主题光标与未进入槽位的外壳规则；
+   11 个可混搭槽位及其 @settings 由 scss/slots/ 编译到 modules/。 */
+@use "generated/wallpapers-light";
 @use "base/glass";
 @use "integrations/plugins";
 @use "base/backdrop";
-@use "generated/wallpapers-light";
-@use "base/typography";
-@use "components/layout" as components_layout;
-@use "components/tables";
-@use "components/code";
-@use "components/media";
-@use "mobile/layout" as mobile_layout;
-@use "features/rainbow";
+@use "base/chrome";
+@use "base/caret";

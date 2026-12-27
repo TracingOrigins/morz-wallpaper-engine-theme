@@ -1,0 +1,10 @@
+@charset "UTF-8";
+/* titlebar 槽位：标题栏与标签栏。 */
+.titlebar {
+  background: var(--ui-titlebar-bg, color-mix(in srgb, var(--bg-color) 30%, transparent)) !important;
+}
+
+/* 标签页 */
+.tab.active {
+  background: color-mix(in srgb, var(--ui-active, var(--primary-color)) 70%, transparent);
+}

@@ -3,7 +3,7 @@ import path from 'node:path';
 import { ROOT, DIST, isMain, logDetail } from './lib.mjs';
 
 const SYNC_FILES = ['manifest.json', 'theme.css', 'theme-dark.css', 'preview.png'];
-const SYNC_DIRS = ['assets'];
+const SYNC_DIRS = ['assets', 'modules'];
 
 export async function runSync() {
   try {

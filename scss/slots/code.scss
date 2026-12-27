@@ -1,3 +1,8 @@
+/* code 槽位：行内代码、代码块、标题栏、语法高亮。 */
+:root {
+  --monospace: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
 /* 代码块样式 */
 .md-live #write .cm-line.md-fences.md-code-line {
   background: color-mix(in srgb, var(--code-block-bg, #f8f8f8) 50%, transparent);
